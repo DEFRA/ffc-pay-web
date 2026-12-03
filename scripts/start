@@ -7,7 +7,7 @@ cd "${projectRoot}"
 
 shared_start="${FCP_PDS_WEB_DIR:-../fcp-pds-web}/scripts/start-shared-azurite"
 if [ ! -f "$shared_start" ]; then
-  printf 'Shared Azurite launcher not found at %s. Update the sibling fcp-pds-web checkout or set FCP_PDS_WEB_DIR.\n' "$shared_start" >&2
+  printf 'Shared Azurite launcher not found at %s.' "$shared_start" >&2
   exit 1
 fi
 sh "$shared_start"
