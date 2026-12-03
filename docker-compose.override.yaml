@@ -39,14 +39,10 @@ services:
       - redis_data:/data
     command: redis-server --dir /data --save 5 1
 
-  ffc-pay-event-store-azurite:
-    volumes:
-      - azurite_data:/data
-    ports:
-      - "10070:10000"
-      - "10071:10001"
-      - "10072:10002"
+networks:
+  default:
+    name: ffc-pay
+    external: true
 
 volumes:
-  azurite_data:
   redis_data:

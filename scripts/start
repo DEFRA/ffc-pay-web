@@ -1,24 +1,22 @@
 #!/usr/bin/env sh
 
-if [ -z "$(docker network ls --filter name=^ffc-pay$ --format={{.Name}})" ]; then
-  echo "Creating ffc-pay Docker network"
-  docker network create ffc-pay
-fi
-
-if [ -z "$(docker network ls --filter name=^ffc-doc$ --format={{.Name}})" ]; then
-  echo "Creating ffc-doc Docker network"
-  docker network create ffc-doc
-fi
-
-if [ -n "$(docker container ls --filter label=com.docker.compose.pay.role=ffc-pay-event-store-azurite --format={{.ID}})" ]; then
-  echo "Azurite container already exists, skipping creation"
-  args="--scale ffc-pay-event-store-azurite=0"
-fi
-
 set -e
 projectRoot="$(a="/$0"; a=${a%/*}; a=${a:-.}; a=${a#/}/; cd "$a/.." || return; pwd)"
 
 cd "${projectRoot}"
+
+shared_start="${FCP_PDS_WEB_DIR:-../fcp-pds-web}/scripts/start-shared-azurite"
+if [ ! -f "$shared_start" ]; then
+  printf 'Shared Azurite launcher not found at %s.' "$shared_start" >&2
+  exit 1
+fi
+sh "$shared_start"
+
+for network in ffc-doc fcp-pds; do
+  if ! docker network inspect "$network" >/dev/null 2>&1; then
+    docker network create "$network" || docker network inspect "$network" >/dev/null
+  fi
+done
 
 docker compose down
 
@@ -26,4 +24,4 @@ docker compose \
   -f docker-compose.yaml \
   -f docker-compose.override.yaml \
   -f docker-compose.link.yaml \
-  up $args $@
+  up "$@"
