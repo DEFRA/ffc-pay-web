@@ -1,7 +1,5 @@
 services:
   ffc-pay-web:
-    depends_on:
-      - ffc-pay-event-store-azurite
     build:
       context: .
       target: production
@@ -47,11 +45,6 @@ services:
       - docs
       - pds
 
-  ffc-pay-event-store-azurite:
-    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
-    command: "azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck"
-    labels:
-      com.docker.compose.pay.role: ffc-pay-event-store-azurite
   ffc-pay-web-redis:
     image: redis:6.2.7
 

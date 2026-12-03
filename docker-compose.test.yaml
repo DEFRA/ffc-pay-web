@@ -9,7 +9,7 @@ services:
     container_name: ffc-pay-web-test
     depends_on:
       - ffc-pay-web-redis
-      - ffc-pay-event-store-azurite
+      - ffc-pay-web-test-azurite
       - ffc-pay-web-servicebus-emulator
     command: npm run test
     environment:
@@ -19,7 +19,7 @@ services:
       AZUREID_TENANT_ID: C3PO-R2D2
       REDIRECT_URL: http://thesearenotthedroidsyouarelookingfor
       AUTHENTICATION_ENABLED: "true"
-      PAY_EVENT_STORE_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-event-store-azurite:10000/devstoreaccount1;
+      PAY_EVENT_STORE_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-web-test-azurite:10000/devstoreaccount1;
       PAY_INJECTION_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;AccountName=devstoreaccount1;BlobEndpoint=http://ffc-pay-injection-azurite:10000/devstoreaccount1;
       DOC_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-doc-statement-azurite:10000/devstoreaccount1;
       PDS_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://fcp-pds-data-retention-azurite:10000/devstoreaccount1;
@@ -38,9 +38,9 @@ services:
       - ./jest.config.js:/home/node/jest.config.js
       - ./package.json:/home/node/package.json
 
-  ffc-pay-event-store-azurite:
-    labels:
-      com.docker.compose.pay.role: test
+  ffc-pay-web-test-azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    command: "azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck"
   ffc-pay-web-sqledge:
     container_name: "ffc-pay-web-sqledge"
     image: "mcr.microsoft.com/azure-sql-edge:latest"
