@@ -36,7 +36,7 @@ services:
       - ./test:/home/node/test
       - ./test-output:/home/node/test-output
       - ./jest.config.js:/home/node/jest.config.js
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
 
   ffc-pay-event-store-azurite:
     labels:
@@ -55,7 +55,7 @@ services:
     volumes:
       - "./BusConfig.json:/ServiceBus_Emulator/ConfigFiles/Config.json"
     ports:
-      - "5672:5672"
+      - "127.0.0.1:5672:5672"
     environment:
       SQL_SERVER: ffc-pay-web-sqledge
       MSSQL_SA_PASSWORD: "DummyStrongPa$$w0rd" # Password should be same as what is set for SQL Edge

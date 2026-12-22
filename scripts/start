@@ -20,10 +20,36 @@ projectRoot="$(a="/$0"; a=${a%/*}; a=${a:-.}; a=${a#/}/; cd "$a/.." || return; p
 
 cd "${projectRoot}"
 
+# Refuse to start if the Node inspector is enabled in package.json
+if grep -q -- '--inspect' package.json; then
+  echo "ERROR: --inspect found in package.json. Remove it before starting."
+  exit 1
+fi
+
+composeFiles="-f docker-compose.yaml -f docker-compose.override.yaml -f docker-compose.link.yaml"
+
+# Refuse to start if the Node inspector or any non-loopback port is configured
+# shellcheck disable=SC2086
+resolved="$(docker compose $composeFiles config)"
+if echo "${resolved}" | grep -Eq '9229|--inspect'; then
+  echo "ERROR: Node debugger/inspector configuration detected in compose files. Remove it before starting."
+  exit 1
+fi
+
+hostIps="$(echo "${resolved}" | grep -E 'host_ip:' || true)"
+if [ -z "${hostIps}" ]; then
+  echo "ERROR: No host_ip entries found in resolved compose config, so port bindings cannot be verified."
+  echo "Check that ports are written as 127.0.0.1:HOST:CONTAINER and that your Docker Compose version prints host_ip."
+  exit 1
+fi
+if echo "${hostIps}" | grep -Evq 'host_ip: *"?127\.0\.0\.1"?$'; then
+  echo "ERROR: A published port is not bound to 127.0.0.1. Prefix it with 127.0.0.1: in the compose files."
+  exit 1
+fi
+
 docker compose down
 
+# shellcheck disable=SC2086
 docker compose \
-  -f docker-compose.yaml \
-  -f docker-compose.override.yaml \
-  -f docker-compose.link.yaml \
+  $composeFiles \
   up $args $@

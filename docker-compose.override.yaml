@@ -10,11 +10,10 @@ services:
     depends_on:
       - ffc-pay-web-redis
     ports:
-      - "3007:3007"
-      - "9238:9229"
+      - "127.0.0.1:3007:3007"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       PAY_EVENT_STORE_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-event-store-azurite:10000/devstoreaccount1;
       PAY_INJECTION_AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;AccountName=devstoreaccount1;BlobEndpoint=http://ffc-pay-injection-azurite:10000/devstoreaccount1;
@@ -23,7 +22,7 @@ services:
 
   ffc-pay-web-redis:
     ports:
-      - "6381:6379"
+      - "127.0.0.1:6381:6379"
     volumes:
       - redis_data:/data
     command: redis-server --dir /data --save 5 1
@@ -32,9 +31,9 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10070:10000"
-      - "10071:10001"
-      - "10072:10002"
+      - "127.0.0.1:10070:10000"
+      - "127.0.0.1:10071:10001"
+      - "127.0.0.1:10072:10002"
 
 volumes:
   azurite_data:
