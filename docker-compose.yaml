@@ -1,7 +1,5 @@
 services:
   ffc-pay-web:
-    depends_on:
-      - ffc-pay-event-store-azurite
     build:
       context: .
       target: production
@@ -58,6 +56,7 @@ services:
       - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-pay-event-store-azurite
+
   ffc-pay-web-redis:
     image: redis:6.2.7
     security_opt:
