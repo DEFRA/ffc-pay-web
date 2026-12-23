@@ -5,6 +5,10 @@ services:
       target: production
     image: ffc-pay-web
     container_name: ffc-pay-web
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-web-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -47,6 +51,8 @@ services:
 
   ffc-pay-web-redis:
     image: redis:6.2.7
+    security_opt:
+      - no-new-privileges:true
 
 networks:
   docs:

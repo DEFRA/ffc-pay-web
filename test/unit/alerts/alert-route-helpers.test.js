@@ -388,8 +388,8 @@ describe('alert-route-helpers', () => {
 
       await route.handler(request, 'h-object')
 
-      const callback = updateAlertUser.mock.calls[0][4]
-      const redirect = callback({ details: [{ message: 'bad' }] })
+      const getRedirect = updateAlertUser.mock.calls[0][4]
+      const redirect = getRedirect({ details: [{ message: 'bad' }] })
 
       expect(redirect).toBe('/save?email=test%40example.com&validationError=bad')
     })

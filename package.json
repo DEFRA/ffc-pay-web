@@ -1,6 +1,6 @@
 {
   "name": "ffc-pay-web",
-  "version": "2.12.4",
+  "version": "2.12.5",
   "description": "FFC payment management service",
   "homepage": "https://github.com/DEFRA/ffc-pay-web",
   "main": "app/index.js",
@@ -12,11 +12,9 @@
     "test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "test:lint": "eslint",
     "test:lint:fix": "eslint --fix",
-    "test:debug": "node --inspect-brk=0.0.0.0 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
     "test:sonar": "./scripts/sonar",
-    "start:watch": "npm-run-all --parallel build:watch start:nodemon",
-    "start:debug": "nodemon --inspect-brk=0.0.0.0 --ext css,js,njk --legacy-watch app/index.js",
-    "start:nodemon": "nodemon --inspect=0.0.0.0 --ext css,js,njk --legacy-watch app/index.js",
+    "start:watch": "npm-run-all --parallel build:watch start:server:watch",
+    "start:server:watch": "node --watch-path=app --watch-path=package.json --watch-preserve-output app/index.js",
     "prepare": "node --eval \"const fs=require('fs'),cp=require('child_process');if(fs.existsSync('.git')&&!process.env.CI&&!process.env.TF_BUILD)cp.execSync('husky',{stdio:'inherit'})\""
   },
   "author": "Defra",
@@ -49,7 +47,7 @@
     "@hapi/vision": "6.1.0",
     "@hapi/wreck": "18.1.2",
     "@joi/date": "2.1.0",
-    "ffc-pay-schemes": "1.4.0",
+    "ffc-pay-schemes": "1.4.2",
     "govuk-frontend": "6.3.0",
     "hapi-pino": "13.0.0",
     "joi": "18.3.2",
@@ -64,16 +62,16 @@
     "@types/jest": "27.0.2",
     "blipp": "4.0.1",
     "cheerio": "1.0.0-rc.10",
+    "chokidar": "3.6.0",
     "clean-webpack-plugin": "3.0.0",
     "css-loader": "5.2.6",
-    "eslint": "9.39.4",
+    "eslint": "10.16.0",
     "html-webpack-plugin": "5.3.1",
     "husky": "9.1.7",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
     "mini-css-extract-plugin": "1.6.0",
-    "neostandard": "0.12.2",
-    "nodemon": "3.1.11",
+    "neostandard": "0.14.1",
     "npm-run-all": "4.1.5",
     "resolve-url-loader": "5.0.0",
     "sass": "1.79.0",
@@ -83,11 +81,8 @@
     "webpack-cli": "4.10.0"
   },
   "overrides": {
-    "@opentelemetry/instrumentation-http": "0.222.0"
-  },
-  "nodemonConfig": {
-    "ignore": [
-      "**/test-output/**"
-    ]
+    "@azure/monitor-opentelemetry": {
+      "@opentelemetry/instrumentation-http": "0.222.0"
+    }
   }
 }
